@@ -77,7 +77,10 @@ class StartRequest(BaseModel):
     fps: int = 30                # 30 | 60
     bitrate: int = 0             # 0 = auto per resolution
     title: str = "StreamZop loop"
+<<<<<<< HEAD
     loop: bool = True            # loop video infinitely (no gap on end)
+=======
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
 
 
 # --------------------------------------------------------------------------- #
@@ -128,6 +131,7 @@ async def log_treader(stream):
 # FFmpeg command builder
 # --------------------------------------------------------------------------- #
 def build_ffmpeg_cmd(media: str, key: str, res: str, fps: int,
+<<<<<<< HEAD
                      bitrate: int, out_rtmp: str, loop: bool = True) -> list:
     w, h = resolution_geometry(res)
     br = bitrate or default_bitrate(res, fps)
@@ -139,6 +143,15 @@ def build_ffmpeg_cmd(media: str, key: str, res: str, fps: int,
     cmd = [
         "ffmpeg", "-hide_banner", "-loglevel", "info",
         *inp_opts,
+=======
+                     bitrate: int, out_rtmp: str) -> list:
+    w, h = resolution_geometry(res)
+    br = bitrate or default_bitrate(res, fps)
+    cmd = [
+        "ffmpeg", "-hide_banner", "-loglevel", "info",
+        # loop the input forever, read at real-time pace
+        "-re", "-stream_loop", "-1", "-i", media,
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
         # video
         "-c:v", "libx264",
         "-preset", "veryfast",
@@ -326,6 +339,7 @@ async def fetch_media(payload: dict):
         safe += ".mp4"
     dest = UPLOAD_DIR / safe
     try:
+<<<<<<< HEAD
         received = 0
         # try aria2c first (multi-connection, fastest), then curl, then python fallback
         for dl_cmd in (
@@ -374,6 +388,26 @@ async def fetch_media(payload: dict):
         raise
     except Exception as e:
         dest.unlink(missing_ok=True)
+=======
+        import urllib.request as _ur
+        req = _ur.Request(url, headers={"User-Agent": "Mozilla/5.0 StreamZop/1.0"})
+        received = 0
+        with _ur.urlopen(req, timeout=120) as resp, open(dest, "wb") as f:
+            while True:
+                chunk = resp.read(1024 * 1024)
+                if not chunk:
+                    break
+                received += len(chunk)
+                if received > MAX_UPLOAD_BYTES:
+                    raise HTTPException(413, "File too large")
+                f.write(chunk)
+        if received == 0:
+            dest.unlink(missing_ok=True)
+            raise HTTPException(502, "URL returned an empty response")
+    except HTTPException:
+        raise
+    except Exception as e:
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
         raise HTTPException(502, f"URL download failed: {e}")
     return JSONResponse({"ok": True, "name": safe,
                          "size_mb": round(received / (1024 * 1024), 2),
@@ -460,7 +494,11 @@ async def start_stream(req: StartRequest):
     fps = 60 if int(req.fps) == 60 else 30
     out_rtmp = f"rtmp://a.rtmp.youtube.com/live2/{key}"
 
+<<<<<<< HEAD
     cmd = build_ffmpeg_cmd(media, key, res, fps, req.bitrate, out_rtmp, req.loop)
+=======
+    cmd = build_ffmpeg_cmd(media, key, res, fps, req.bitrate, out_rtmp)
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
 
     state.running = True
     state.error = None
@@ -473,6 +511,7 @@ async def start_stream(req: StartRequest):
     state._log_tail = []
     state.push_log(" ".join(c if len(c) < 40 else c for c in cmd))
 
+<<<<<<< HEAD
     # auto-restart wrapper task
     async def ffmpeg_runner():
         while state.running:
@@ -506,6 +545,26 @@ async def start_stream(req: StartRequest):
     if state._reader_task.done():
         state.running = False
         state.error = "FFmpeg failed to start (check logs)"
+=======
+    try:
+        proc = await asyncio.create_subprocess_exec(
+            *cmd,
+            stdout=asyncio.subprocess.PIPE,
+            stderr=asyncio.subprocess.STDOUT,
+        )
+        state.process = proc
+        state._reader_task = asyncio.create_task(log_treader(proc.stdout))
+    except Exception as e:
+        state.running = False
+        state.error = f"Failed to start FFmpeg: {e}"
+        raise HTTPException(500, str(e))
+
+    # give ffmpeg a moment to either connect or crash
+    await asyncio.sleep(4)
+    if proc.returncode is not None:
+        state.running = False
+        state.error = f"FFmpeg exited immediately (code {proc.returncode}). Check stream key & logs."
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
         return JSONResponse({"started": False, "error": state.error,
                              "log_tail": state._log_tail[-60:]}, status_code=502)
 
@@ -514,6 +573,7 @@ async def start_stream(req: StartRequest):
 
 @APP.post("/api/stop")
 async def stop_stream():
+<<<<<<< HEAD
     state.running = False
     # cancel the runner task
     if state._reader_task and not state._reader_task.done():
@@ -532,6 +592,21 @@ async def stop_stream():
                 proc.kill()
             except Exception:
                 pass
+=======
+    proc = state.process
+    if not proc or proc.returncode is not None:
+        state.running = False
+        return JSONResponse({"stopped": True, "already": True})
+    try:
+        proc.terminate()
+        await asyncio.wait_for(proc.wait(), timeout=8)
+    except Exception:
+        try:
+            proc.kill()
+        except Exception:
+            pass
+    state.running = False
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
     state.push_log("Stream stopped by user.")
     return JSONResponse({"stopped": True})
 
@@ -556,6 +631,7 @@ if STATIC_DIR.exists():
 
 
 # --------------------------------------------------------------------------- #
+<<<<<<< HEAD
 # Colab keepalive / anti-idle
 # --------------------------------------------------------------------------- #
 import threading
@@ -591,12 +667,18 @@ def stop_keepalive():
 
 
 # --------------------------------------------------------------------------- #
+=======
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
 # Run
 # --------------------------------------------------------------------------- #
 if __name__ == "__main__":
     import uvicorn
+<<<<<<< HEAD
     start_keepalive()
     try:
         uvicorn.run(APP, host="0.0.0.0", port=int(os.environ.get("PORT", "7860")))
     finally:
         stop_keepalive()
+=======
+    uvicorn.run(APP, host="0.0.0.0", port=int(os.environ.get("PORT", "7860")))
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2

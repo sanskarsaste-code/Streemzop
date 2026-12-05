@@ -172,11 +172,18 @@
       </div>
 
       <div class="alt">
+<<<<<<< HEAD
         <div class="or">— OR PULL FROM THE CLOUD (FASTEST FOR 4–5 GB FILES) —</div>
         <div class="hint">
           Paste a <b>Google Drive</b> "Anyone with the link" share URL (file or folder) — server downloads directly at cloud speed.
           <br>Or paste any <b>direct video URL</b> — downloads via <b>aria2c/curl</b> (multi-threaded, much faster than browser upload).
           <br><span style="color:var(--amber)">⚡ For 2–3 hour videos, Drive fetch or direct URL is strongly recommended.</span>
+=======
+        <div class="or">— OR PULL FROM THE CLOUD —</div>
+        <div class="hint">
+          Paste a <b>Google Drive</b> "Anyone with the link" share URL (file or folder)
+          or any direct video URL. The server downloads it directly — best for large files.
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
         </div>
         <div class="keyrow">
           <input type="text" id="fetchurl" placeholder="https://drive.google.com/file/d/…/view">
@@ -208,6 +215,7 @@
           <select id="fps"><option value="30">30</option><option value="60">60</option></select>
         </div>
       </div>
+<<<<<<< HEAD
       <div class="opts" style="margin-top:8px">
         <div class="opt" style="flex:1;display:flex;align-items:flex-end;gap:8px">
           <label style="margin:0;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:.68rem;letter-spacing:1px;color:var(--muted);font-weight:700">
@@ -215,6 +223,8 @@
           </label>
         </div>
       </div>
+=======
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
       <div class="controls">
         <button class="btn btn-start" id="btn-start">▶ START STREAM</button>
         <button class="btn btn-stop" id="btn-stop" disabled>■ STOP</button>
@@ -346,7 +356,11 @@ $('#btn-start').onclick=async()=>{
   const btn=$('#btn-start'); btn.disabled=true; btn.textContent='STARTING…';
   try{
     const r=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},
+<<<<<<< HEAD
       body:JSON.stringify({stream_key:key,resolution:$('#res').value,fps:+$('#fps').value,loop:$('#loop').checked,title:'StreamZop loop'})});
+=======
+      body:JSON.stringify({stream_key:key,resolution:$('#res').value,fps:+$('#fps').value,title:'StreamZop loop'})});
+>>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
     const d=await r.json();
     if(!r.ok||!d.started) showMsg('err',d.error||d.detail||'Failed to start stream');
     else showMsg('ok','Encoder started — YouTube should show LIVE within 30–60 seconds.');
