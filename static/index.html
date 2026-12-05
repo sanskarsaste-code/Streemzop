@@ -18,7 +18,6 @@
   a{color:var(--accent2);text-decoration:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
 
-  /* top bar */
   .topbar{display:flex;align-items:center;justify-content:space-between;
     padding:18px 0;border-bottom:1px solid var(--border)}
   .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:.3px}
@@ -28,7 +27,6 @@
   .plan{font-size:.72rem;font-weight:700;letter-spacing:1px;color:var(--accent2);
     border:1px solid var(--accent);border-radius:999px;padding:5px 12px;opacity:.9}
 
-  /* free banner */
   .free-banner{margin:22px 0 0;background:linear-gradient(90deg,#0f2417,#0d1524);
     border:1px solid #1d3a29;border-radius:var(--radius);padding:13px 18px;
     font-size:.85rem;color:#c8dcc9;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -39,7 +37,6 @@
 
   .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
 
-  /* stat row */
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
   .stat{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
     padding:16px 18px}
@@ -48,7 +45,6 @@
   .stat .v.live{color:var(--accent2)}
   .stat .v .small{font-size:.8rem;color:var(--muted);font-weight:600}
 
-  /* live pill */
   .live-pill{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:.85rem;
     padding:6px 14px;border-radius:999px;background:#1b0f10;color:#ff6b6b;border:1px solid #3a1a1a}
   .live-pill.on{background:#0c1f13;color:var(--accent2);border-color:#1d3a29}
@@ -56,7 +52,6 @@
   .live-pill.on .pulse{animation:pulse 1.4s infinite}
   @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 
-  /* get started steps */
   .steps{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
   .step h3{font-size:.95rem;margin-bottom:12px;display:flex;align-items:center;gap:9px}
@@ -64,7 +59,6 @@
     display:grid;place-items:center;font-size:.78rem;font-weight:900;flex:none}
   .hint{font-size:.75rem;color:var(--muted);line-height:1.5}
 
-  /* dropzone */
   .drop{border:2px dashed #2c3147;border-radius:12px;padding:22px;text-align:center;
     cursor:pointer;transition:.15s;background:var(--panel2)}
   .drop:hover,.drop.over{border-color:var(--accent);background:#101a14}
@@ -74,7 +68,6 @@
   .progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#38bdf8);transition:width .2s}
   .progress .lbl{font-size:.7rem;color:var(--muted);margin-top:5px;text-align:right}
 
-  /* alt fetch (drive / url / scan) */
   .alt{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
   .alt .or{font-size:.68rem;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin-bottom:9px}
   .btn-ghost{background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:11px 16px;font-size:.82rem}
@@ -82,7 +75,6 @@
   .btn-mini{background:var(--accent);color:#04140a;padding:11px 18px;font-size:.85rem}
   .msg.info{display:block;background:#0d1524;border:1px solid #1e2c4a;color:#93b4f5}
 
-  /* media list */
   .media-list{margin-top:12px;display:flex;flex-direction:column;gap:7px;max-height:150px;overflow:auto}
   .media-item{display:flex;align-items:center;gap:10px;background:var(--panel2);
     border:1px solid var(--border);border-radius:9px;padding:9px 12px;font-size:.82rem;cursor:pointer}
@@ -92,7 +84,6 @@
   .media-item .del{color:var(--muted);cursor:pointer;flex:none;font-size:.9rem}
   .media-item .del:hover{color:var(--red)}
 
-  /* key input */
   input[type=password],input[type=text],select{
     width:100%;background:var(--panel2);border:1px solid var(--border);color:var(--text);
     border-radius:9px;padding:11px 13px;font-size:.88rem;outline:none}
@@ -107,7 +98,6 @@
   .opts label{font-size:.68rem;letter-spacing:1px;color:var(--muted);font-weight:700;display:block;margin-bottom:5px}
   .opts select{padding:9px}
 
-  /* control bar */
   .controls{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
   .btn{border:none;border-radius:10px;padding:13px 26px;font-size:.95rem;font-weight:800;
     cursor:pointer;transition:.15s;letter-spacing:.3px}
@@ -121,7 +111,6 @@
   .msg.err{display:block;background:#211012;border:1px solid #43191c;color:#fca5a5}
   .msg.ok{display:block;background:#0c1f13;border:1px solid #1d3a29;color:#86efac}
 
-  /* logs */
   .logbox{background:#07080d;border:1px solid var(--border);border-radius:10px;padding:14px;
     font-family:Consolas,Menlo,monospace;font-size:.72rem;line-height:1.55;color:#9aa3bd;
     height:210px;overflow:auto;white-space:pre-wrap;word-break:break-all}
@@ -172,18 +161,11 @@
       </div>
 
       <div class="alt">
-<<<<<<< HEAD
         <div class="or">— OR PULL FROM THE CLOUD (FASTEST FOR 4–5 GB FILES) —</div>
         <div class="hint">
           Paste a <b>Google Drive</b> "Anyone with the link" share URL (file or folder) — server downloads directly at cloud speed.
           <br>Or paste any <b>direct video URL</b> — downloads via <b>aria2c/curl</b> (multi-threaded, much faster than browser upload).
           <br><span style="color:var(--amber)">⚡ For 2–3 hour videos, Drive fetch or direct URL is strongly recommended.</span>
-=======
-        <div class="or">— OR PULL FROM THE CLOUD —</div>
-        <div class="hint">
-          Paste a <b>Google Drive</b> "Anyone with the link" share URL (file or folder)
-          or any direct video URL. The server downloads it directly — best for large files.
->>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
         </div>
         <div class="keyrow">
           <input type="text" id="fetchurl" placeholder="https://drive.google.com/file/d/…/view">
@@ -215,7 +197,6 @@
           <select id="fps"><option value="30">30</option><option value="60">60</option></select>
         </div>
       </div>
-<<<<<<< HEAD
       <div class="opts" style="margin-top:8px">
         <div class="opt" style="flex:1;display:flex;align-items:flex-end;gap:8px">
           <label style="margin:0;cursor:pointer;display:flex;align-items:center;gap:7px;font-size:.68rem;letter-spacing:1px;color:var(--muted);font-weight:700">
@@ -223,8 +204,6 @@
           </label>
         </div>
       </div>
-=======
->>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
       <div class="controls">
         <button class="btn btn-start" id="btn-start">▶ START STREAM</button>
         <button class="btn btn-stop" id="btn-stop" disabled>■ STOP</button>
@@ -249,14 +228,13 @@ const $ = s => document.querySelector(s);
 let selected = null;
 let pollTimer = null;
 
-/* ---------- media ---------- */
 async function loadMedia(){
   const r = await fetch('/api/media'); const d = await r.json();
   const list = $('#media-list'); list.innerHTML = '';
   d.files.forEach(f=>{
     const el = document.createElement('div');
     el.className = 'media-item' + (selected===f.name?' sel':'');
-    el.innerHTML = `<span class="nm">${f.name}</span><span class="sz">${f.size_mb} MB</span><span class="del" title="delete">✕</span>`;
+    el.innerHTML = '<span class="nm">'+f.name+'</span><span class="sz">'+f.size_mb+' MB</span><span class="del" title="delete">✕</span>';
     el.onclick = e => {
       if(e.target.classList.contains('del')){ delFile(f.name); return; }
       selectFile(f.name);
@@ -276,7 +254,6 @@ async function delFile(name){
   loadMedia();
 }
 
-/* ---------- upload ---------- */
 const drop=$('#drop'), fileInput=$('#file');
 drop.onclick=()=>fileInput.click();
 ['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
@@ -285,8 +262,6 @@ drop.addEventListener('drop',e=>{ if(e.dataTransfer.files[0]) uploadFile(e.dataT
 fileInput.onchange=()=>{ if(fileInput.files[0]) uploadFile(fileInput.files[0]); };
 
 async function uploadFile(file){
-  // Chunked upload: 8 MB per request so big files pass through the free
-  // Cloudflare quick tunnel (single-request uploads of large files fail there).
   const CHUNK = 8 * 1024 * 1024;
   const safeName = file.name.replace(/[^A-Za-z0-9._-]/g,'_');
   $('#prog').style.display='block';
@@ -295,26 +270,25 @@ async function uploadFile(file){
   try{
     while(offset < file.size){
       const buf = await file.slice(offset, offset+CHUNK).arrayBuffer();
-      const r = await fetch(`/api/upload_chunk?name=${encodeURIComponent(safeName)}&offset=${offset}`,
+      const r = await fetch('/api/upload_chunk?name='+encodeURIComponent(safeName)+'&offset='+offset,
                             {method:'POST', body: buf});
       if(!r.ok){ const t = await r.text(); throw new Error('server said: ' + t.slice(0,120)); }
       offset += buf.byteLength;
       const pct = (offset/file.size*100).toFixed(1);
       $('#progbar').style.width = pct + '%';
-      $('#proglbl').textContent = `${(offset/1048576).toFixed(1)} / ${(file.size/1048576).toFixed(1)} MB · ${pct}%`;
+      $('#proglbl').textContent = (offset/1048576).toFixed(1)+' / '+(file.size/1048576).toFixed(1)+' MB · '+pct+'%';
     }
     const fin = await fetch('/api/upload_finalize',{method:'POST',
       headers:{'Content-Type':'application/json'}, body: JSON.stringify({name:safeName})});
     const d = await fin.json();
     if(d.ok){
-      showMsg('ok',`Uploaded ${d.name} (${d.size_mb} MB${d.duration_sec?`, ${Math.round(d.duration_sec)}s`:""})`);
+      showMsg('ok','Uploaded '+d.name+' ('+d.size_mb+' MB'+(d.duration_sec?', '+Math.round(d.duration_sec)+'s':'')+')');
       selectFile(d.name);
     } else showMsg('err',d.detail||'Finalize failed');
   }catch(e){ showMsg('err','Upload failed: '+e.message); }
   $('#prog').style.display='none'; $('#progbar').style.width='0'; $('#proglbl').textContent='';
 }
 
-/* ---------- fetch from Drive / direct URL ---------- */
 $('#btn-fetch').onclick = async () => {
   const url = $('#fetchurl').value.trim();
   if(!url){ showMsg('err','Paste a Google Drive link or direct URL first.'); return; }
@@ -325,7 +299,7 @@ $('#btn-fetch').onclick = async () => {
       headers:{'Content-Type':'application/json'}, body: JSON.stringify({url})});
     const d = await r.json();
     if(d.ok){
-      showMsg('ok',`Fetched ${d.name} (${d.size_mb} MB) from ${d.source==='google_drive'?'Google Drive':'URL'}`);
+      showMsg('ok','Fetched '+d.name+' ('+d.size_mb+' MB) from '+(d.source==='google_drive'?'Google Drive':'URL'));
       $('#fetchurl').value = '';
       selectFile(d.name);
     } else showMsg('err', d.detail || 'Fetch failed');
@@ -333,21 +307,19 @@ $('#btn-fetch').onclick = async () => {
   b.disabled = false; b.textContent = 'FETCH';
 };
 
-/* ---------- scan server disk ---------- */
 $('#btn-scan').onclick = async () => {
   const b = $('#btn-scan'); b.disabled = true; b.textContent = 'SCANNING…';
   try{
     const r = await fetch('/api/scan',{method:'POST'});
     const d = await r.json();
     if(d.imported && d.imported.length)
-      showMsg('ok',`Imported ${d.imported.length} file(s): ${d.imported.slice(0,3).join(', ')}${d.imported.length>3?'…':''}`);
+      showMsg('ok','Imported '+d.imported.length+' file(s): '+d.imported.slice(0,3).join(', ')+(d.imported.length>3?'…':''));
     else showMsg('info', d.found && d.found.length ? 'Media files already imported.' : 'No video files found on the server disk.');
     loadMedia();
   }catch(e){ showMsg('err','Scan failed: '+e.message); }
   b.disabled = false; b.textContent = '🔍 Scan server disk for video files';
 };
 
-/* ---------- stream ---------- */
 $('#btn-start').onclick=async()=>{
   const key=$('#key').value.trim();
   if(!selected){ showMsg('err','Step 1: upload and select a video first.'); return; }
@@ -356,11 +328,7 @@ $('#btn-start').onclick=async()=>{
   const btn=$('#btn-start'); btn.disabled=true; btn.textContent='STARTING…';
   try{
     const r=await fetch('/api/start',{method:'POST',headers:{'Content-Type':'application/json'},
-<<<<<<< HEAD
       body:JSON.stringify({stream_key:key,resolution:$('#res').value,fps:+$('#fps').value,loop:$('#loop').checked,title:'StreamZop loop'})});
-=======
-      body:JSON.stringify({stream_key:key,resolution:$('#res').value,fps:+$('#fps').value,title:'StreamZop loop'})});
->>>>>>> 97f8da96bbba4e0566808717ed490436abaa16f2
     const d=await r.json();
     if(!r.ok||!d.started) showMsg('err',d.error||d.detail||'Failed to start stream');
     else showMsg('ok','Encoder started — YouTube should show LIVE within 30–60 seconds.');
@@ -376,7 +344,6 @@ $('#btn-stop').onclick=async()=>{
   refreshStatus();
 };
 
-/* ---------- status poll ---------- */
 async function refreshStatus(){
   try{
     const r=await fetch('/api/status'); const s=await r.json();
@@ -385,12 +352,12 @@ async function refreshStatus(){
     $('#s-live').className='v'+(on?' live':'');
     const pill=$('#s-pill'); pill.classList.toggle('on',on);
     $('#s-pill-txt').textContent=on?'LIVE':(s.error?'ERROR':'IDLE');
-    $('#s-quality').innerHTML=`${s.resolution||'720p'} <span class="small">· ${s.fps||30}fps</span>`;
+    $('#s-quality').innerHTML=(s.resolution||'720p')+' <span class="small">· '+(s.fps||30)+'fps</span>';
     const t=s.elapsed_sec||0;
     const hh=String(Math.floor(t/3600)).padStart(2,'0'),
           mm=String(Math.floor(t%3600/60)).padStart(2,'0'),
           ss=String(t%60).padStart(2,'0');
-    $('#s-uptime').innerHTML=`${hh}:${mm}:${ss}`;
+    $('#s-uptime').innerHTML=hh+':'+mm+':'+ss;
     $('#chip-frame').textContent='frame '+(s.last_frame||'—');
     $('#btn-stop').disabled=!on;
     if(s.error && !on && !$('#msg').textContent.includes(s.error))
@@ -404,7 +371,7 @@ function renderLogs(lines, err){
     let c='';
     if(/error|failed|denied|invalid|refused|fatal/i.test(l)) c='err';
     else if(/live2|connected|streaming|output|Started/i.test(l)) c='ok';
-    return `<span class="${c}">${l.replace(/</g,'&lt;')}</span>`;
+    return '<span class="'+c+'">'+l.replace(/</g,'&lt;')+'</span>';
   }).join('\n');
   box.innerHTML=html||'Waiting for activity…';
   box.scrollTop=box.scrollHeight;
