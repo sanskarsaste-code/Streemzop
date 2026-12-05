@@ -556,8 +556,47 @@ if STATIC_DIR.exists():
 
 
 # --------------------------------------------------------------------------- #
+# Colab keepalive / anti-idle
+# --------------------------------------------------------------------------- #
+import threading
+import time as _time
+
+_keepalive_thread = None
+_keepalive_stop = threading.Event()
+
+
+def _keepalive_loop():
+    """Ping a local endpoint every 30s to keep Colab VM alive."""
+    import urllib.request
+    while not _keepalive_stop.is_set():
+        try:
+            urllib.request.urlopen("http://127.0.0.1:7860/healthz", timeout=5)
+        except Exception:
+            pass
+        _keepalive_stop.wait(30)
+
+
+def start_keepalive():
+    global _keepalive_thread
+    if _keepalive_thread is None or not _keepalive_thread.is_alive():
+        _keepalive_stop.clear()
+        _keepalive_thread = threading.Thread(target=_keepalive_loop, daemon=True)
+        _keepalive_thread.start()
+
+
+def stop_keepalive():
+    _keepalive_stop.set()
+    if _keepalive_thread:
+        _keepalive_thread.join(timeout=5)
+
+
+# --------------------------------------------------------------------------- #
 # Run
 # --------------------------------------------------------------------------- #
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(APP, host="0.0.0.0", port=int(os.environ.get("PORT", "7860")))
+    start_keepalive()
+    try:
+        uvicorn.run(APP, host="0.0.0.0", port=int(os.environ.get("PORT", "7860")))
+    finally:
+        stop_keepalive()
